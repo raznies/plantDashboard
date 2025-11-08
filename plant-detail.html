@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Plant Detail Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#386641",
+                        "secondary": "#F2E8CF",
+                        "accent": "#BC6C25",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#102215",
+                        "text-light": "#333333",
+                        "text-dark": "#e0e0e0",
+                        "text-headings-light": "#000000",
+                        "text-headings-dark": "#ffffff",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1a2c1f",
+                        "border-light": "#e5e7eb",
+                        "border-dark": "#374151"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+<div class="relative flex min-h-screen w-full flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-10 border-b border-border-light dark:border-border-dark bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-16 items-center justify-between">
+<div class="flex items-center gap-4 text-text-headings-light dark:text-text-headings-dark">
+<div class="h-8 w-8 text-primary">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M36.7273 44C33.9891 44 31.6043 39.8386 30.3636 33.69C29.123 39.8386 26.7382 44 24 44C21.2618 44 18.877 39.8386 17.6364 33.69C16.3957 39.8386 14.0109 44 11.2727 44C7.25611 44 4 35.0457 4 24C4 12.9543 7.25611 4 11.2727 4C14.0109 4 16.3957 8.16144 17.6364 14.31C18.877 8.16144 21.2618 4 24 4C26.7382 4 29.123 8.16144 30.3636 14.31C31.6043 8.16144 33.9891 4 36.7273 4C40.7439 4 44 12.9543 44 24C44 35.0457 40.7439 44 36.7273 44Z" fill="currentColor"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold">PlantCare</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">Dashboard</a>
+<a class="text-sm font-medium text-primary dark:text-primary" href="#">My Plants</a>
+<a class="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">Care Guide</a>
+<a class="text-sm font-medium hover:text-primary dark:hover:text-primary" href="#">Settings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex h-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-primary px-4 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+<span class="truncate">Add Plant</span>
+</button>
+<div class="h-10 w-10 rounded-full bg-cover bg-center" data-alt="User avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD0Y9oYFtZ4SG9VzDWXA26Kq2W8T5xtgRKnb50G445X-EdZmDWErVlQTWCOm1X3ErtrdKHlusYjwmX98WAkkzAOJMEz4CqLoIoz_LeDISbszOKugvpeojfCJdjrovkz5aqFczdkOiFLGtVePMGcoDlB3UYOhkTzlRzGX3x7CbUTJRKRR5yjPQtMmAnfD2IEEcxIlfy-3-eHGKExSzNPgsFDGFZG4l8glvRvvRuQN1B5aheL7LoPJa7O32q21pxG5525R7rfUa8ClJwa");'></div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="max-w-7xl mx-auto">
+<!-- Breadcrumbs -->
+<div class="mb-6 flex flex-wrap items-center gap-2">
+<a class="flex items-center gap-1 text-primary text-sm font-medium hover:underline" href="#">
+<span class="material-symbols-outlined text-base">arrow_back</span>
+<span>My Plants</span>
+</a>
+<span class="text-text-light/50 dark:text-text-dark/50 text-sm font-medium">/</span>
+<span class="text-text-headings-light dark:text-text-headings-dark text-sm font-medium">Ferdinand the Fiddle Leaf</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
+<!-- Left Column: Image -->
+<div class="lg:col-span-2">
+<div class="aspect-[3/4] w-full overflow-hidden rounded-xl shadow-lg">
+<div class="h-full w-full bg-cover bg-center" data-alt="A healthy Fiddle Leaf Fig plant in a terracotta pot against a neutral wall." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDFVrkXQf6dwobWH7HSWq-wiGc8k5d-GDH2aITbf06oC3N_bFhOgQd1wuUABYC771leuaTeuhzWhJuTXzO-zAyYmF3o4-MwMZCJdgt-DZDQhp9-3tnwJkNqGvHm0NhqtItk1scHA1-CJBRedegPH8DEA3P4r_GqwM9knGAETVvC_GuSgRvyI8ZpIhUAE583DVysj3JgFGqjo4Y7KLS6Ub18iGOff4BhAAjQYJ5BFB57CvUwtCfpqejIqyHNHxeExoiZgqweCkA6FORi");'></div>
+</div>
+</div>
+<!-- Right Column: Details -->
+<div class="lg:col-span-3">
+<!-- PageHeading -->
+<div class="flex flex-wrap items-start justify-between gap-4 border-b border-border-light dark:border-border-dark pb-6 mb-6">
+<div class="flex flex-col gap-1">
+<p class="text-text-headings-light dark:text-text-headings-dark text-4xl font-black leading-tight tracking-tighter">Ferdinand the Fiddle Leaf</p>
+<p class="text-primary text-lg font-medium italic">Ficus lyrata</p>
+</div>
+<!-- ButtonGroup -->
+<div class="flex flex-shrink-0 gap-3">
+<button class="flex h-10 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-primary px-4 text-sm font-bold text-white transition-colors hover:bg-primary/90">
+<span class="material-symbols-outlined text-lg">water_drop</span>
+<span class="truncate">Mark as Watered</span>
+</button>
+<button class="flex h-10 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg bg-background-light dark:bg-card-dark border border-border-light dark:border-border-dark px-4 text-sm font-bold text-text-headings-light dark:text-text-headings-dark transition-colors hover:bg-gray-100 dark:hover:bg-gray-700">
+<span class="material-symbols-outlined text-lg">edit</span>
+<span class="truncate">Edit Details</span>
+</button>
+</div>
+</div>
+<!-- Status Section -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+<div class="flex items-start gap-4 rounded-lg bg-card-light dark:bg-card-dark p-4 border border-border-light dark:border-border-dark">
+<div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<p class="text-sm font-medium text-text-light/80 dark:text-text-dark/80">Next Watering</p>
+<p class="text-lg font-bold text-accent">Due in 3 days</p>
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">on June 28, 2024</p>
+</div>
+</div>
+<div class="flex items-start gap-4 rounded-lg bg-card-light dark:bg-card-dark p-4 border border-border-light dark:border-border-dark">
+<div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-sm font-medium text-text-light/80 dark:text-text-dark/80">Last Watered</p>
+<p class="text-lg font-bold text-text-headings-light dark:text-text-headings-dark">June 21, 2024</p>
+<p class="text-xs text-text-light/60 dark:text-text-dark/60">7 days ago</p>
+</div>
+</div>
+<div class="flex items-start gap-4 rounded-lg bg-card-light dark:bg-card-dark p-4 border border-border-light dark:border-border-dark">
+<div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">light_mode</span>
+</div>
+<div>
+<p class="text-sm font-medium text-text-light/80 dark:text-text-dark/80">Sunlight Needs</p>
+<p class="text-lg font-bold text-text-headings-light dark:text-text-headings-dark">Bright, indirect light</p>
+</div>
+</div>
+<div class="flex items-start gap-4 rounded-lg bg-card-light dark:bg-card-dark p-4 border border-border-light dark:border-border-dark">
+<div class="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+<span class="material-symbols-outlined">grass</span>
+</div>
+<div>
+<p class="text-sm font-medium text-text-light/80 dark:text-text-dark/80">Soil Type</p>
+<p class="text-lg font-bold text-text-headings-light dark:text-text-headings-dark">Well-draining mix</p>
+</div>
+</div>
+</div>
+<!-- Care Notes Section -->
+<div class="rounded-lg bg-secondary/30 dark:bg-card-dark p-6">
+<h3 class="text-xl font-bold text-text-headings-light dark:text-text-headings-dark mb-3">Care Notes</h3>
+<div class="prose prose-sm dark:prose-invert max-w-none text-text-light dark:text-text-dark space-y-2">
+<p>Ferdinand seems to be thriving in the new spot by the east-facing window. The leaves are perky and I've noticed new growth this past week.</p>
+<p>Remember to rotate him every time I water to ensure even growth on all sides. Will check for pests next week as a precaution.</p>
+<p>Misted the leaves on June 22nd. He seems to like the extra humidity.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
